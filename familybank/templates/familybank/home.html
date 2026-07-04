@@ -1,0 +1,53 @@
+{% extends 'familybank/base.html' %}
+{% block title %}Control Familiar de Cuentas{% endblock %}
+
+{% block content %}
+<div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+    <div>
+        <span class="pill">Panel familiar</span>
+        <h1>Control financiero simple y claro</h1>
+        <p class="muted">Organiza las cuentas de la casa, registra ingresos y gastos, y mantén el saldo al día con un panel fácil de usar.</p>
+        <a class="btn" href="{% url 'account_create' %}">Nueva cuenta</a>
+        <a class="btn secondary" href="{% url 'logout' %}">Cerrar sesión</a>
+    </div>
+    <div class="pill">Hola, {{ request.user.username }}</div>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<div class="card">
+    <h2>Cuentas registradas</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Cuenta</th>
+                <th>Propietario</th>
+                <th>Número</th>
+                <th>Saldo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for account in accounts %}
+                <tr>
+                    <td>{{ account.name }}</td>
+                    <td>{{ account.owner }}</td>
+                    <td>{{ account.account_number }}</td>
+                    <td>${{ account.balance }}</td>
+                    <td>
+                        <a class="btn secondary" href="{% url 'account_detail' account.pk %}">Ver</a>
+                        <a class="btn" href="{% url 'account_edit' account.pk %}">Editar</a>
+                        <a class="btn danger" href="{% url 'account_delete' account.pk %}">Eliminar</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">Aún no hay cuentas registradas.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
